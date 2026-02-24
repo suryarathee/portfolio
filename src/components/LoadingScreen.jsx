@@ -1,31 +1,31 @@
 import { useEffect } from "react";
 import { useState } from "react"
 
-export const LoadingScreen=({onComplete})=>{
-    const [text,setText] = useState("");
+export const LoadingScreen = ({ onComplete }) => {
+    const [text, setText] = useState("");
     const fullText = "<Hi I am Surya Rathee/>";
 
 
-    useEffect(()=>{
-        let index = 0; 
+    useEffect(() => {
+        let index = 0;
         const interval = setInterval(() => {
             setText(fullText.substring(0, index));
             index++;
 
-            
-            if(index >fullText.length){
+
+            if (index > fullText.length) {
                 clearInterval(interval);
-                setTimeout(()=>{
+                setTimeout(() => {
                     onComplete();
-                },1000);
+                }, 300);
             }
 
-        },100);
+        }, 50);
 
-        return()=>clearInterval(interval);
-    },[onComplete]);
+        return () => clearInterval(interval);
+    }, [onComplete]);
     return (<div className="fixed inset-0 z-50 bg-black text-gray-100 flex flex-col items-center justify-center">
-        <div class ="mb-4 text-4xl font-mono font-bold">
+        <div class="mb-4 text-4xl font-mono font-bold">
             {text}
             <span className="animate-blink ml-1"> | </span>
         </div>
